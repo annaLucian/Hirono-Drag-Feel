@@ -1,10 +1,12 @@
 import '@/style/App.css';
-import { useEffect, useRef, useState } from 'react';
+import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import Header from '@components/Header';
 import Footer from '@components/Footer';
 import LandingScreen from '@components/screens/LandingScreen';
 import EmotionBoard from '@components/screens/EmotionBoard';
-import bgImg from '@/assets/bg.jpg';
+import bgDesktop from '@/assets/home/bg.jpg';
+import bgMobile from '@/assets/home/bg-mobile.jpg';
+import bgBoard from '@/assets/board/bg-board.jpg';
 
 const EXIT_DURATION_MS = 220;
 
@@ -38,21 +40,27 @@ function App() {
         };
     }, []);
 
-    const containerStyle = !started ? { backgroundImage: `url(${bgImg})` } : undefined;
+    const bgStyle = !started
+        ? ({
+              '--bg-mobile': `url(${bgMobile})`,
+              '--bg-desktop': `url(${bgDesktop})`,
+          } as CSSProperties)
+        : { backgroundImage: `url(${bgBoard})` };
 
     return (
         <div
-            style={containerStyle}
+            style={bgStyle}
             className={`min-h-screen w-full bg-size-[600%] bg-position-[30%_center] bg-no-repeat flex flex-col justify-between transition-colors duration-300 lg:bg-cover lg:bg-center ${
-                !started ? '' : 'bg-white'
+                !started ? 'hirono-portada-bg' : 'bg-white'
             }`}
         >
-            <Header />
-
             {!started ? (
-                <LandingScreen onStart={handleStart} isExiting={isLeaving} />
+                <>
+                    <Header />
+                    <LandingScreen onStart={handleStart} isExiting={isLeaving} />
+                </>
             ) : (
-                <div className="flex-1 flex flex-col animate-screen-enter">
+                <div className="flex-1 flex flex-col animate-screen-enter w-[90%] m-auto mt-6">
                     <EmotionBoard onBack={handleBack} />
                 </div>
             )}

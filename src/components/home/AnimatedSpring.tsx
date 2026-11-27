@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react';
 import lottie from 'lottie-web';
-import springAnimation from '@/assets/spring.json';
+import springAnimation from '@/assets/home/spring.json';
 import { type AnimatedSpringProps } from '@/types/animatedSpringProps';
 
-const AnimatedSpring = ({ className = 'w-md lg:w-xl' }: AnimatedSpringProps) => {
+const AnimatedSpring = ({ className = ' lg:w-md' }: AnimatedSpringProps) => {
     const containerRef = useRef<HTMLDivElement | null>(null);
 
     useEffect(() => {

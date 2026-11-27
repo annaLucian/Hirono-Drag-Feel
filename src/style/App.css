@@ -37,11 +37,36 @@ body {
     }
 }
 
+@keyframes stamp-nudge-back {
+    0%,
+    75%,
+    100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    80% {
+        transform: translate(-2px, -2px) rotate(-1deg);
+    }
+    85% {
+        transform: translate(0, 0) rotate(1deg);
+    }
+    90% {
+        transform: translate(-1px, -1px) rotate(-0.5deg);
+    }
+}
+
 .animate-stamp-nudge {
     animation: stamp-nudge 1.2s ease-in-out infinite;
 }
 
 .animate-stamp-nudge:hover {
+    animation: none;
+}
+
+.animate-stamp-nudge-back {
+    animation: stamp-nudge-back 1.2s ease-in-out infinite;
+}
+
+.animate-stamp-nudge-back:hover {
     animation: none;
 }
 
@@ -79,5 +104,20 @@ body {
     .animate-screen-enter,
     .animate-screen-exit {
         animation: none;
+    }
+}
+
+.hirono-portada-bg {
+    background-image: var(--bg-mobile);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+@media (min-width: 1024px) {
+    .hirono-portada-bg {
+        background-image: var(--bg-desktop);
+        background-size: cover;
+        background-position: center;
     }
 }
