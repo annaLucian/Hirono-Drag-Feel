@@ -1,4 +1,4 @@
-import AnimatedSpring from '@components/AnimatedSpring';
+import AnimatedSpring from '@/components/home/AnimatedSpring';
 import Button from '@components/Button';
 import { type LandingScreenProps } from '@/types/landingScreenProps';
 

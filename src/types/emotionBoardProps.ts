@@ -1,3 +1,3 @@
 export interface EmotionBoardProps {
-    onBack: () => void;
+    onBack?: () => void;
 }

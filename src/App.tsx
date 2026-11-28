@@ -50,19 +50,17 @@ function App() {
     return (
         <div
             style={bgStyle}
-            className={`min-h-screen w-full bg-size-[600%] bg-position-[30%_center] bg-no-repeat flex flex-col justify-between transition-colors duration-300 lg:bg-cover lg:bg-center ${
+            className={`min-h-screen w-full bg-position-[30%_center] bg-no-repeat flex flex-col justify-between transition-colors duration-300 bg-cover lg:bg-center ${
                 !started ? 'hirono-portada-bg' : 'bg-white'
             }`}
         >
+            <Header variant={!started ? 'home' : 'board'} onBack={handleBack} />
             {!started ? (
-                <>
-                    <Header />
-                    <LandingScreen onStart={handleStart} isExiting={isLeaving} />
-                </>
+                <LandingScreen onStart={handleStart} isExiting={isLeaving} />
             ) : (
-                <div className="flex-1 flex flex-col animate-screen-enter w-[90%] m-auto mt-6">
-                    <EmotionBoard onBack={handleBack} />
-                </div>
+                <main className="flex-1 flex flex-col animate-screen-enter ">
+                    <EmotionBoard />
+                </main>
             )}
 
             <Footer />
