@@ -2,15 +2,18 @@ import type { EmotionZoneItem } from '@/types/emotionZoneitem';
 import emotionZonesData from '@/data/emotionZones.json';
 import EmotionIcon from './EmotionIcon';
 import bgCard from '@/assets/avatar/bg-card.jpg';
+import type { EmotionIconType } from '@/types/emotionType';
 
 const EmotionDropZones = () => {
-    const charapterZones = emotionZonesData.zones.map((zone) => ({
+    const charapterZones: EmotionZoneItem[] = emotionZonesData.zones.map((zone) => ({
         ...zone,
+        iconType: zone.iconType as EmotionIconType,
     }));
 
     return (
         <div className="md:grid md:grid-cols-2 md:w-[80%] gap-y-12 lg:grid-cols-3 xl:w-[95%] xl:grid-cols-4 2xl:w-[85%] 2xl:grid-cols-5">
             {charapterZones.map((chapter) => {
+                const isMatched = Boolean(chapter.matchedImage);
                 return (
                     <div
                         key={chapter.id}
@@ -45,7 +48,7 @@ const EmotionDropZones = () => {
                                 <span>
                                     {chapter.archiveLabel} · {chapter.code}
                                 </span>
-                                <span className="text-amber-200"> '✓ LISTO' : chapter.statusText</span>
+                                {isMatched ? '✓ LISTO' : chapter.statusText}
                             </div>
                         </article>
                     </div>

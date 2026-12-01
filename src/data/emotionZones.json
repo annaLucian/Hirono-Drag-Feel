@@ -10,7 +10,8 @@
             "hintText": "Fíjate en la figura con traje peludo morado, mirada cruzada y un pequeño colmillo asomando.",
             "imageUrl": "/src/assets/avatar/img-1.jpg",
             "iconType": "fang",
-            "cardClass": "-rotate-2 lg:-rotate-2 lg:translate-y-2 z-10 hover:z-40 hover:rotate-0 hover:-translate-y-2"
+            "cardClass": "-rotate-2 lg:-rotate-2 lg:translate-y-2 z-10 hover:z-40 hover:rotate-0 hover:-translate-y-2",
+            "isFeatured": true
         },
         {
             "id": 2,
@@ -22,7 +23,8 @@
             "hintText": "Busca al personaje sentado con orejas largas caídas, expresión apagada y bufanda roja.",
             "imageUrl": "/src/assets/avatar/img-2.jpg",
             "iconType": "droplet",
-            "cardClass": "rotate-1 lg:rotate-0 lg:-ml-10 lg:-translate-y-3 z-20 hover:z-40 hover:rotate-0 hover:-translate-y-5"
+            "cardClass": "rotate-1 lg:rotate-0 lg:-ml-10 lg:-translate-y-3 z-20 hover:z-40 hover:rotate-0 hover:-translate-y-5",
+            "isFeatured": false
         },
         {
             "id": 3,
@@ -34,7 +36,8 @@
             "hintText": "Identifica la figura que se cubre la cabeza con una bolsa de papel cosida a mano.",
             "imageUrl": "/src/assets/avatar/img-3.jpg",
             "iconType": "hood",
-            "cardClass": "-rotate-1 lg:rotate-2 lg:-ml-10 lg:translate-y-2 z-30 hover:z-40 hover:rotate-0 hover:-translate-y-1"
+            "cardClass": "-rotate-1 lg:rotate-2 lg:-ml-10 lg:translate-y-2 z-30 hover:z-40 hover:rotate-0 hover:-translate-y-1",
+            "isFeatured": false
         },
         {
             "id": 4,
@@ -46,7 +49,8 @@
             "hintText": "Es quien lleva una cabeza de calabaza y una capa con retazos observando en silencio.",
             "imageUrl": "/src/assets/avatar/img-4.jpg",
             "iconType": "pumkin",
-            "cardClass": "rotate-1 lg:-rotate-2 lg:translate-y-2 z-10 hover:z-40 hover:rotate-0 hover:-translate-y-2"
+            "cardClass": "rotate-1 lg:-rotate-2 lg:translate-y-2 z-10 hover:z-40 hover:rotate-0 hover:-translate-y-2",
+            "isFeatured": false
         },
         {
             "id": 5,
@@ -58,7 +62,8 @@
             "hintText": "Observa la capucha clara llena de parches y la postura recogida de quien siente frío.",
             "imageUrl": "/src/assets/avatar/img-5.jpg",
             "iconType": "gosth",
-            "cardClass": "-rotate-1 lg:rotate-0 lg:-ml-10 lg:-translate-y-3 z-20 hover:z-40 hover:rotate-0 hover:-translate-y-5"
+            "cardClass": "-rotate-1 lg:rotate-0 lg:-ml-10 lg:-translate-y-3 z-20 hover:z-40 hover:rotate-0 hover:-translate-y-5",
+            "isFeatured": false
         },
         {
             "id": 6,
@@ -70,7 +75,8 @@
             "hintText": "Corresponde a la figura con orejas de murciélago y alas oscuras que prefiere apartarse.",
             "imageUrl": "/src/assets/avatar/img-6.jpg",
             "iconType": "bat",
-            "cardClass": "rotate-2 lg:rotate-2 lg:-ml-10 lg:translate-y-2 z-30 hover:z-40 hover:rotate-0 hover:-translate-y-1"
+            "cardClass": "rotate-2 lg:rotate-2 lg:-ml-10 lg:translate-y-2 z-30 hover:z-40 hover:rotate-0 hover:-translate-y-1",
+            "isFeatured": false
         },
         {
             "id": 7,
@@ -82,7 +88,8 @@
             "hintText": "Busca el disfraz de oso a rayas oscuras y claras con cabello rosado y mirada firme.",
             "imageUrl": "/src/assets/avatar/img-7.jpg",
             "iconType": "bearLinear",
-            "cardClass": "-rotate-1 lg:-rotate-2 lg:translate-y-2 z-10 hover:z-40 hover:rotate-0 hover:-translate-y-2"
+            "cardClass": "-rotate-1 lg:-rotate-2 lg:translate-y-2 z-10 hover:z-40 hover:rotate-0 hover:-translate-y-2",
+            "isFeatured": false
         },
         {
             "id": 8,
@@ -94,7 +101,8 @@
             "hintText": "Es la figura de osito marrón con parches y brazos alzados hacia lo alto con cabello blanco.",
             "imageUrl": "/src/assets/avatar/img-8.jpg",
             "iconType": "bearBrown",
-            "cardClass": "rotate-1 lg:rotate-0 lg:-ml-10 lg:-translate-y-3 z-20 hover:z-40 hover:rotate-0 hover:-translate-y-5"
+            "cardClass": "rotate-1 lg:rotate-0 lg:-ml-10 lg:-translate-y-3 z-20 hover:z-40 hover:rotate-0 hover:-translate-y-5",
+            "isFeatured": false
         },
         {
             "id": 9,
@@ -106,7 +114,8 @@
             "hintText": "Fíjate en el disfraz rosado de conejo con orejas largas erguidas y pañuelo oscuro al cuello.",
             "imageUrl": "/src/assets/avatar/img-9.jpg",
             "iconType": "rabbitPink",
-            "cardClass": "rotate-2 lg:rotate-2 lg:-ml-10 lg:translate-y-2 z-30 hover:z-40 hover:rotate-0 hover:-translate-y-1"
+            "cardClass": "rotate-2 lg:rotate-2 lg:-ml-10 lg:translate-y-2 z-30 hover:z-40 hover:rotate-0 hover:-translate-y-1",
+            "isFeatured": false
         },
         {
             "id": 10,
@@ -118,7 +127,8 @@
             "hintText": "Corresponde a la figura clara con textura de plumas, pequeñas astas y una campana colgando.",
             "imageUrl": "/src/assets/avatar/img-11.jpg",
             "iconType": "owl",
-            "cardClass": "-rotate-2 lg:-rotate-1 lg:translate-y-1 z-20 hover:z-40 hover:rotate-0 hover:-translate-y-3"
+            "cardClass": "-rotate-2 lg:-rotate-1 lg:translate-y-1 z-20 hover:z-40 hover:rotate-0 hover:-translate-y-3",
+            "isFeatured": false
         }
     ]
 }

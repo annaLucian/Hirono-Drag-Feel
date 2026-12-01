@@ -8,8 +8,9 @@ export interface EmotionZoneItem {
     statusText: string;
     emotionPhrase: string;
     hintText: string;
-    matchedImage: string;
-    isMatched?: boolean;
+    imageUrl: string;
     iconType: EmotionIconType;
     cardClass: string;
+    matchedImage?: string;
+    isFeatured?: boolean;
 }

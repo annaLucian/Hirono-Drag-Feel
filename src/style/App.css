@@ -122,3 +122,40 @@ body {
         background-position: center;
     }
 }
+@keyframes floatGentle {
+    0%,
+    100% {
+        transform: translateY(0px) rotate(-1.5deg);
+    }
+    50% {
+        transform: translateY(-6px) rotate(1.5deg);
+    }
+}
+
+@keyframes borderGlowPulse {
+    0%,
+    100% {
+        box-shadow:
+            5px 5px 0px #000000,
+            0 0 8px rgba(108 108 108 /60%),
+            0 0 16px rgba(108 108 108 / 50%);
+    }
+    50% {
+        box-shadow:
+            5px 5px 0px #000000,
+            0 0 12px rgb(108 108 108 /60%),
+            0 0 24px rgb(76 76 76 / 50%);
+    }
+}
+
+.featured-card {
+    animation:
+        floatGentle 2.8s ease-in-out infinite,
+        borderGlowPulse 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .featured-card {
+        animation: none;
+    }
+}

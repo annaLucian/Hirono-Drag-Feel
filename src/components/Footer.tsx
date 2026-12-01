@@ -1,5 +1,9 @@
-const Footer = (isBoard = false) => {
-    const styleBoardFooter = isBoard ? { borderTop: ' 2px Solid black' } : { borderTop: 'none' };
+interface FooterProps {
+    isBoard: boolean;
+}
+
+const Footer = ({ isBoard = false }: FooterProps) => {
+    const styleBoardFooter = !isBoard ? { borderTop: '2px dashed #878787' } : { borderTop: 'none' };
     return (
         <footer
             style={styleBoardFooter}

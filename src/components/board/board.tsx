@@ -2,6 +2,7 @@ import BoardItem from './BoardItem';
 import DropZonesGrid from './DropZonesGrid';
 import DragItems from './DragImgs';
 import imgNumberOne from '@/assets/icons/number-one.png';
+import imgNumberTwo from '@/assets/icons/number-two.png';
 
 const Board = () => {
     return (
@@ -14,7 +15,7 @@ const Board = () => {
             />
             <BoardItem
                 children={<DropZonesGrid />}
-                imgElement={imgNumberOne}
+                imgElement={imgNumberTwo}
                 title="Arrastra aquí cada figura en cada emocion!!."
                 isDrag={false}
             />

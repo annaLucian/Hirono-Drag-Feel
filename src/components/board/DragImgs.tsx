@@ -1,11 +1,13 @@
 import { dragPileStyles } from '@/utils/dragStyle';
 import emotionZonesData from '@/data/emotionZones.json';
+import type { DragItemsProps } from '@/types/dragItemsProps';
 
 const DragItems = () => {
-    const dragItems = emotionZonesData.zones.map((zone) => ({
+    const dragItems: DragItemsProps[] = emotionZonesData.zones.map((zone) => ({
         id: String(zone.id),
         imgUrl: zone.imageUrl,
         label: `Personaje de ${zone.title.toLowerCase()}`,
+        isFeatured: zone.isFeatured,
     }));
 
     return (
@@ -13,11 +15,26 @@ const DragItems = () => {
             {dragItems.map((imgDrag, index) => (
                 <div
                     key={imgDrag.id}
-                    className={`cursor-grab active:cursor-grabbing rounded-xl shadow-[5px_5px_0px_#000000] transition-transform duration-150 hover:z-50 hover:scale-105 ${
-                        dragPileStyles[index % dragPileStyles.length]
-                    }`}
+                    className={`group relative cursor-grab active:cursor-grabbing rounded-xl transition-transform duration-150 hover:z-50 shadow-[5px_5px_0px_#000000]  ${
+                        imgDrag.isFeatured ? 'featured-card z-30' : 'hover:scale-105'
+                    } ${dragPileStyles[index % dragPileStyles.length]}`}
                 >
-                    <img src={imgDrag.imgUrl} alt={imgDrag.label} className="w-26 h-40 object-cover block" />
+                    {imgDrag.label && (
+                        <span
+                            className="
+                                pointer-events-none absolute -top-3.5 left-1/2 -translate-x-1/2
+                                whitespace-nowrap bg-amber-300 px-2 py-0.5 text-xs font-extrabold uppercase tracking-wide text-black
+                                border-2 border-black shadow-[3px_3px_0px_#000000] -rotate-3
+                                opacity-0 translate-y-1 scale-90
+                                transition-all duration-150
+                                group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100
+                            "
+                        >
+                            {imgDrag.label}
+                        </span>
+                    )}
+
+                    <img src={imgDrag.imgUrl} alt={imgDrag.label} className="w-34 h-52 object-cover rounded-xl block" />
                 </div>
             ))}
         </div>
