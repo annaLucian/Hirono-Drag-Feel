@@ -1,4 +1,4 @@
-import { type ButtonProps } from '@/types/button';
+import { type ButtonProps } from '@/types/buttonProps';
 
 const Button = ({ children = 'Empezar', onClick, className = '', icon }: ButtonProps) => {
     return (
