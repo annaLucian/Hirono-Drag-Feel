@@ -4,11 +4,13 @@ import EmotionIcon from './EmotionIcon';
 import bgCard from '@/assets/avatar/bg-card.jpg';
 
 const EmotionDropZones = () => {
-    const chapters: EmotionZoneItem[] = emotionZonesData.zones;
+    const charapterZones = emotionZonesData.zones.map((zone) => ({
+        ...zone,
+    }));
 
     return (
-        <div className="w-[80%] mx-auto md:grid md:grid-cols-2 gap-y-12 lg:grid-cols-3 xl:w-[95%] xl:grid-cols-4 2xl:w-[85%] 2xl:grid-cols-5 px-4 py-8">
-            {chapters.map((chapter) => {
+        <div className="md:grid md:grid-cols-2 md:w-[80%] gap-y-12 lg:grid-cols-3 xl:w-[95%] xl:grid-cols-4 2xl:w-[85%] 2xl:grid-cols-5">
+            {charapterZones.map((chapter) => {
                 return (
                     <div
                         key={chapter.id}

@@ -1,15 +1,24 @@
+import BoardItem from './BoardItem';
 import DropZonesGrid from './DropZonesGrid';
 import DragItems from './DragImgs';
+import imgNumberOne from '@/assets/icons/number-one.png';
 
 const Board = () => {
     return (
-        <section className="w-[90%] mx-auto mt-16 text-center">
-            <p className="mb-8">Deja caer aquí la figura que guarda esta emoción!!</p>
-            <div className="border-2 border-dashed border-black/30 rounded p-6 flex items-center justify-center">
-                <DragItems />
-            </div>
-            <DropZonesGrid />
-        </section>
+        <>
+            <BoardItem
+                children={<DragItems />}
+                imgElement={imgNumberOne}
+                title="Cada Hirono es un estado de ánimo. ¿Cuál arrastraras primero?."
+                isDrag={true}
+            />
+            <BoardItem
+                children={<DropZonesGrid />}
+                imgElement={imgNumberOne}
+                title="Arrastra aquí cada figura en cada emocion!!."
+                isDrag={false}
+            />
+        </>
     );
 };
 

@@ -62,8 +62,7 @@ function App() {
                     <EmotionBoard />
                 </main>
             )}
-
-            <Footer />
+            {!started && <Footer isBoard={true} />}
         </div>
     );
 }
