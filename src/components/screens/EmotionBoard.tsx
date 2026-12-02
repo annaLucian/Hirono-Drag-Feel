@@ -1,4 +1,4 @@
-import Board from '../board/board';
+import Board from '../board/Board';
 import Hero from '../board/Hero';
 const EmotionBoard = () => {
     return (

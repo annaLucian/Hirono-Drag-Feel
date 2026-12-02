@@ -2,7 +2,7 @@ import { dragPileStyles } from '@/utils/dragStyle';
 import emotionZonesData from '@/data/emotionZones.json';
 import type { DragItemsProps } from '@/types/dragItemsProps';
 
-const DragItems = () => {
+const DragItems = ({ setIsOpen }) => {
     const dragItems: DragItemsProps[] = emotionZonesData.zones.map((zone) => ({
         id: String(zone.id),
         imgUrl: zone.imageUrl,
@@ -13,10 +13,12 @@ const DragItems = () => {
     return (
         <div className="flex flex-wrap items-center justify-center gap-2 py-6">
             {dragItems.map((imgDrag, index) => (
-                <div
+                <button
+                    type="button"
                     key={imgDrag.id}
+                    onClick={() => setIsOpen(true)}
                     className={`group relative cursor-grab active:cursor-grabbing rounded-xl transition-transform duration-150 hover:z-50 shadow-[5px_5px_0px_#000000]  ${
-                        imgDrag.isFeatured ? 'featured-card z-30' : 'hover:scale-105'
+                        imgDrag.isFeatured ? 'featured-card z-30 ring-2 ring-amber-300' : 'hover:scale-105'
                     } ${dragPileStyles[index % dragPileStyles.length]}`}
                 >
                     {imgDrag.label && (
@@ -35,7 +37,7 @@ const DragItems = () => {
                     )}
 
                     <img src={imgDrag.imgUrl} alt={imgDrag.label} className="w-34 h-52 object-cover rounded-xl block" />
-                </div>
+                </button>
             ))}
         </div>
     );
