@@ -7,12 +7,14 @@ import EmotionBoard from '@components/screens/EmotionBoard';
 import bgDesktop from '@/assets/home/bg.jpg';
 import bgMobile from '@/assets/home/bg-mobile.jpg';
 import bgBoard from '@/assets/board/bg-board.jpg';
+import MobileMatchModal from '@/components/board/MobileMatchModal';
 
 const EXIT_DURATION_MS = 220;
 
 function App() {
     const [started, setStarted] = useState(false);
     const [isLeaving, setIsLeaving] = useState(false);
+    const [isOpen, setIsOpen] = useState(false);
     const timeoutRef = useRef<number | null>(null);
 
     const handleStart = () => {
@@ -59,10 +61,11 @@ function App() {
                 <LandingScreen onStart={handleStart} isExiting={isLeaving} />
             ) : (
                 <main className="flex-1 flex flex-col animate-screen-enter ">
-                    <EmotionBoard />
+                    <EmotionBoard setIsOpen={setIsOpen} />
                 </main>
             )}
             {!started ? <Footer isBoard={true} /> : <Footer isBoard={false} />}
+            <MobileMatchModal isOpen={isOpen} setIsOpen={setIsOpen} />
         </div>
     );
 }

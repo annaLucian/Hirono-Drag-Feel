@@ -1,10 +1,10 @@
 import Board from '../board/Board';
 import Hero from '../board/Hero';
-const EmotionBoard = () => {
+const EmotionBoard = ({ setIsOpen }) => {
     return (
         <>
             <Hero />
-            <Board />
+            <Board setIsOpen={setIsOpen} />
         </>
     );
 };

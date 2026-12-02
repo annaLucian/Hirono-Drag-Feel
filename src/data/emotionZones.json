@@ -11,7 +11,8 @@
             "imageUrl": "/src/assets/avatar/img-1.jpg",
             "iconType": "fang",
             "cardClass": "-rotate-2 lg:-rotate-2 lg:translate-y-2 z-10 hover:z-40 hover:rotate-0 hover:-translate-y-2",
-            "isFeatured": true
+            "isFeatured": true,
+            "matchedImage": false
         },
         {
             "id": 2,
@@ -24,7 +25,8 @@
             "imageUrl": "/src/assets/avatar/img-2.jpg",
             "iconType": "droplet",
             "cardClass": "rotate-1 lg:rotate-0 lg:-ml-10 lg:-translate-y-3 z-20 hover:z-40 hover:rotate-0 hover:-translate-y-5",
-            "isFeatured": false
+            "isFeatured": false,
+            "matchedImage": false
         },
         {
             "id": 3,
@@ -37,7 +39,8 @@
             "imageUrl": "/src/assets/avatar/img-3.jpg",
             "iconType": "hood",
             "cardClass": "-rotate-1 lg:rotate-2 lg:-ml-10 lg:translate-y-2 z-30 hover:z-40 hover:rotate-0 hover:-translate-y-1",
-            "isFeatured": false
+            "isFeatured": false,
+            "matchedImage": false
         },
         {
             "id": 4,
@@ -50,7 +53,8 @@
             "imageUrl": "/src/assets/avatar/img-4.jpg",
             "iconType": "pumkin",
             "cardClass": "rotate-1 lg:-rotate-2 lg:translate-y-2 z-10 hover:z-40 hover:rotate-0 hover:-translate-y-2",
-            "isFeatured": false
+            "isFeatured": false,
+            "matchedImage": false
         },
         {
             "id": 5,
@@ -63,7 +67,8 @@
             "imageUrl": "/src/assets/avatar/img-5.jpg",
             "iconType": "gosth",
             "cardClass": "-rotate-1 lg:rotate-0 lg:-ml-10 lg:-translate-y-3 z-20 hover:z-40 hover:rotate-0 hover:-translate-y-5",
-            "isFeatured": false
+            "isFeatured": false,
+            "matchedImage": false
         },
         {
             "id": 6,
@@ -76,7 +81,8 @@
             "imageUrl": "/src/assets/avatar/img-6.jpg",
             "iconType": "bat",
             "cardClass": "rotate-2 lg:rotate-2 lg:-ml-10 lg:translate-y-2 z-30 hover:z-40 hover:rotate-0 hover:-translate-y-1",
-            "isFeatured": false
+            "isFeatured": false,
+            "matchedImage": false
         },
         {
             "id": 7,
@@ -89,7 +95,8 @@
             "imageUrl": "/src/assets/avatar/img-7.jpg",
             "iconType": "bearLinear",
             "cardClass": "-rotate-1 lg:-rotate-2 lg:translate-y-2 z-10 hover:z-40 hover:rotate-0 hover:-translate-y-2",
-            "isFeatured": false
+            "isFeatured": false,
+            "matchedImage": false
         },
         {
             "id": 8,
@@ -102,7 +109,8 @@
             "imageUrl": "/src/assets/avatar/img-8.jpg",
             "iconType": "bearBrown",
             "cardClass": "rotate-1 lg:rotate-0 lg:-ml-10 lg:-translate-y-3 z-20 hover:z-40 hover:rotate-0 hover:-translate-y-5",
-            "isFeatured": false
+            "isFeatured": false,
+            "matchedImage": false
         },
         {
             "id": 9,
@@ -115,7 +123,8 @@
             "imageUrl": "/src/assets/avatar/img-9.jpg",
             "iconType": "rabbitPink",
             "cardClass": "rotate-2 lg:rotate-2 lg:-ml-10 lg:translate-y-2 z-30 hover:z-40 hover:rotate-0 hover:-translate-y-1",
-            "isFeatured": false
+            "isFeatured": false,
+            "matchedImage": false
         },
         {
             "id": 10,
@@ -128,7 +137,8 @@
             "imageUrl": "/src/assets/avatar/img-11.jpg",
             "iconType": "owl",
             "cardClass": "-rotate-2 lg:-rotate-1 lg:translate-y-1 z-20 hover:z-40 hover:rotate-0 hover:-translate-y-3",
-            "isFeatured": false
+            "isFeatured": false,
+            "matchedImage": false
         }
     ]
 }

@@ -1,16 +1,16 @@
 import { type EmotionIconType } from './emotionType';
 
 export interface EmotionZoneItem {
-    id: number;
-    title: string;
-    code: string;
     archiveLabel: string;
-    statusText: string;
+    cardClass?: string;
+    code: string;
     emotionPhrase: string;
     hintText: string;
-    imageUrl: string;
     iconType: EmotionIconType;
-    cardClass: string;
-    matchedImage?: string;
+    id: number;
+    imageUrl: string;
     isFeatured?: boolean;
+    matchedImage?: string;
+    statusText: string;
+    title: string;
 }
