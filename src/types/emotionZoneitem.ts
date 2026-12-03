@@ -13,4 +13,5 @@ export interface EmotionZoneItem {
     matchedImage?: boolean;
     statusText: string;
     title: string;
+    isFilled: boolean;
 }
