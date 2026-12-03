@@ -1,6 +1,8 @@
 import Board from '../board/Board';
 import Hero from '../board/Hero';
-const EmotionBoard = ({ setIsOpen }) => {
+import type { ModalControlProps } from '@/types/modalControlProps';
+
+const EmotionBoard = ({ setIsOpen }: ModalControlProps) => {
     return (
         <>
             <Hero />

@@ -3,7 +3,7 @@ import { getAllItems } from '@/utils/getAllItems';
 import DropItem from '@/components/board/DropItem';
 
 const DropZonesGridDesktop = () => {
-    const charapterZones = getAllItems.getAllDrops();
+    const charapterZones: EmotionZoneItem[] = getAllItems.getAllDrops();
 
     return (
         <div className="md:grid md:grid-cols-2 md:w-[80%] gap-y-12 lg:grid-cols-3 xl:w-[95%] xl:grid-cols-4 2xl:w-[85%] 2xl:grid-cols-5">

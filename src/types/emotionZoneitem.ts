@@ -10,7 +10,7 @@ export interface EmotionZoneItem {
     id: number;
     imageUrl: string;
     isFeatured?: boolean;
-    matchedImage?: string;
+    matchedImage?: boolean;
     statusText: string;
     title: string;
 }

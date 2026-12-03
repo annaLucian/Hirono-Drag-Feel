@@ -1,14 +1,13 @@
-//import { useState } from 'react';
 import BoardItem from './BoardItem';
-//import DropZonesGridDesktop from './DropZonesGridDesktop';
+import DropZonesGridDesktop from './DropZonesGridDesktop';
 import DragItems from './DragImgs';
+import type { ModalControlProps } from '@/types/modalControlProps';
 import imgNumberOne from '@/assets/icons/number-one.png';
-//import imgNumberTwo from '@/assets/icons/number-two.png';
-//import MobileMatchModal from './MobileMatchModal';
+import imgNumberTwo from '@/assets/icons/number-two.png';
+import imgNumberThree from '@/assets/icons/number-three.png';
+import MobileAlbumPreview from '@/components/board/MobileAlbumPreview';
 
-const Board = ({ setIsOpen }) => {
-    // const [isOpen, setIsOpen] = useState(false);
-
+const Board = ({ setIsOpen }: ModalControlProps) => {
     return (
         <>
             <BoardItem
@@ -17,13 +16,21 @@ const Board = ({ setIsOpen }) => {
                 title="Cada Hirono es un estado de ánimo. ¿Cuál arrastraras primero?."
                 isDrag={true}
             />
-            {/* <BoardItem
-                children={<DropZonesGridDesktop />}
-                imgElement={imgNumberTwo}
-                title="Arrastra aquí cada figura en cada emocion!!."
-                isDrag={false}
-            /> */}
-            {/* <MobileMatchModal isOpen={isOpen} setIsOpen={setIsOpen} /> */}
+            <div className="hidden lg:block">
+                <BoardItem
+                    children={<DropZonesGridDesktop />}
+                    imgElement={imgNumberTwo}
+                    title="Arrastra aquí cada figura en cada emocion!!."
+                    isDrag={false}
+                />
+            </div>
+            <div className="lg:hidden">
+                <BoardItem
+                    children={<MobileAlbumPreview />}
+                    imgElement={imgNumberThree}
+                    title="Tu colección va creciendo: emociones desbloqueadas."
+                />
+            </div>
         </>
     );
 };

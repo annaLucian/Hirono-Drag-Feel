@@ -60,7 +60,7 @@ function App() {
             {!started ? (
                 <LandingScreen onStart={handleStart} isExiting={isLeaving} />
             ) : (
-                <main className="flex-1 flex flex-col animate-screen-enter ">
+                <main className="flex-1 flex flex-col animate-screen-enter overflow-x-hidden">
                     <EmotionBoard setIsOpen={setIsOpen} />
                 </main>
             )}

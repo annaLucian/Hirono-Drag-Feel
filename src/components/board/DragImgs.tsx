@@ -1,8 +1,9 @@
 import { dragPileStyles } from '@/utils/dragStyle';
 import emotionZonesData from '@/data/emotionZones.json';
 import type { DragItemsProps } from '@/types/dragItemsProps';
+import type { ModalControlProps } from '@/types/modalControlProps';
 
-const DragItems = ({ setIsOpen }) => {
+const DragItems = ({ setIsOpen }: ModalControlProps) => {
     const dragItems: DragItemsProps[] = emotionZonesData.zones.map((zone) => ({
         id: String(zone.id),
         imgUrl: zone.imageUrl,

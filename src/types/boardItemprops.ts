@@ -1,6 +1,6 @@
 export interface BoardItemProps {
-    children?: React.ReactElement;
+    children?: React.ReactNode;
     imgElement: string;
     title: string;
-    isDrag: boolean;
+    isDrag?: boolean;
 }

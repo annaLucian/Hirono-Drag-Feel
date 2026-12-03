@@ -28,7 +28,7 @@ const iconMap: Record<EmotionIconType, string> = {
 const EmotionIcon = ({
     type,
     alt = '',
-    className = 'w-28 object-contain mx-auto select-none pointer-events-none',
+    className = 'w-20 object-contain mx-auto select-none pointer-events-none',
 }: EmotionIconProps) => {
     const iconSrc = iconMap[type] ?? iconDefault;
 
