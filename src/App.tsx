@@ -65,7 +65,9 @@ function App() {
                 </main>
             )}
             {!started ? <Footer isBoard={true} /> : <Footer isBoard={false} />}
-            <MobileMatchModal isOpen={isOpen} setIsOpen={setIsOpen} />
+            <div className="lg:hidden">
+                <MobileMatchModal isOpen={isOpen} setIsOpen={setIsOpen} />
+            </div>
         </div>
     );
 }
