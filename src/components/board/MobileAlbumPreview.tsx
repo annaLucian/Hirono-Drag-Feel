@@ -33,7 +33,14 @@ const MobileAlbumPreview = () => {
 
             <div className="grid grid-cols-2 gap-2.5">
                 {allSlots.map((slot) => (
-                    <SlotResult slot={slot} />
+                    <SlotResult
+                        key={slot.id}
+                        id={slot.id}
+                        code={slot.code}
+                        emotion={slot.emotion}
+                        isFilled={slot.isFilled}
+                        imageUrl={slot.imageUrl}
+                    />
                 ))}
             </div>
         </section>
