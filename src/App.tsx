@@ -47,7 +47,7 @@ function App() {
               '--bg-mobile': `url(${bgMobile})`,
               '--bg-desktop': `url(${bgDesktop})`,
           } as CSSProperties)
-        : { backgroundImage: `url(${bgBoard})`, backgroundSize: '500%', backgroundRepeat: 'repeat' };
+        : { backgroundImage: `url(${bgBoard})`, backgroundSize: 'contain', backgroundRepeat: 'repeat' };
 
     return (
         <div

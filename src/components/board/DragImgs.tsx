@@ -18,7 +18,7 @@ const DragItems = ({ setIsOpen }: ModalControlProps) => {
                     type="button"
                     key={imgDrag.id}
                     onClick={() => setIsOpen(true)}
-                    className={`group relative cursor-grab active:cursor-grabbing rounded-xl transition-transform duration-150 hover:z-50 shadow-[5px_5px_0px_#000000]  ${
+                    className={`group relative cursor-grab active:cursor-grabbing rounded-xl transition-transform duration-150 hover:z-50 shadow-[5px_5px_0px_#000000,rgba(50,50,93,0.25)_0px_13px_27px_-5px,rgba(0,0,0,0.3)_0px_8px_16px_-8px] ${
                         imgDrag.isFeatured ? 'featured-card z-30 ring-2 ring-amber-300' : 'hover:scale-105'
                     } ${dragPileStyles[index % dragPileStyles.length]}`}
                 >
@@ -37,7 +37,11 @@ const DragItems = ({ setIsOpen }: ModalControlProps) => {
                         </span>
                     )}
 
-                    <img src={imgDrag.imgUrl} alt={imgDrag.label} className="w-34 h-52 object-cover rounded-xl block" />
+                    <img
+                        src={imgDrag.imgUrl}
+                        alt={imgDrag.label}
+                        className="w-34 h-52 object-cover rounded-xl block md:w-40 md:h-62 lg:w-45 lg:h-68 xl:w-60 xl:h-90"
+                    />
                 </button>
             ))}
         </div>

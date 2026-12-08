@@ -10,27 +10,31 @@ const SlotResult = ({ isFilled, emotion, imageUrl, code }: SlotResultsProps) => 
             }`}
         >
             <div className="mb-1.5 flex items-center justify-between gap-1">
-                <span className="text-[10px] font-black uppercase tracking-wide text-black truncate">{emotion}</span>
-                <span className="font-mono text-[10px] font-bold text-neutral-600">{code}</span>
+                <span className="text-[10px] font-black uppercase tracking-wide text-black truncate md:text-sm">
+                    {emotion}
+                </span>
+                <span className="font-mono text-[10px] font-bold text-neutral-600 md:text-lg">{code}</span>
             </div>
 
             {isFilled ? (
-                <div className="relative flex h-24 w-full items-center justify-center overflow-hidden rounded-lg border-2 border-black bg-amber-100">
+                <div className="relative flex h-50 w-full items-center justify-center overflow-hidden rounded-lg border-2 border-black bg-amber-100 md:h-100">
                     {imageUrl ? (
                         <img src={imageUrl} alt={`Figura de ${emotion}`} className="h-full w-full object-cover" />
                     ) : (
-                        <span className="px-2 text-center text-[10px] font-black uppercase text-black">
+                        <span className="px-2 text-center text-[10px] font-black uppercase text-black md:text-sm">
                             [ Figura {code} ]
                         </span>
                     )}
-                    <span className="absolute bottom-1 right-1 rounded border border-black bg-emerald-300 px-1.5 py-0.5 font-mono text-[9px] font-black uppercase text-black">
+                    <span className="absolute bottom-1 right-1 rounded border border-black bg-emerald-300 px-1.5 py-0.5 font-mono text-[9px] font-black uppercase text-black md:text-sm">
                         ✓ Listo
                     </span>
                 </div>
             ) : (
-                <div className="flex h-24 w-full flex-col items-center justify-center rounded-lg border border-dashed border-black/35 bg-neutral-100/80 text-center">
-                    <span className="font-mono text-base font-black text-neutral-400">?</span>
-                    <span className="text-[9px] font-bold uppercase tracking-wider text-neutral-500">Vacío</span>
+                <div className="flex h-50 w-full flex-col items-center justify-center rounded-lg border border-dashed border-black/35 bg-neutral-100/80 text-center md:h-100">
+                    <span className="font-mono text-base font-black text-neutral-400 md:text-5xl">?</span>
+                    <span className="text-[9px] font-bold uppercase tracking-wider text-neutral-500 md:text-sm">
+                        Vacío
+                    </span>
                 </div>
             )}
         </div>

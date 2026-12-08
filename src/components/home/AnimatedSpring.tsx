@@ -3,7 +3,7 @@ import lottie from 'lottie-web';
 import springAnimation from '@/assets/home/spring.json';
 import { type AnimatedSpringProps } from '@/types/animatedSpringProps';
 
-const AnimatedSpring = ({ className = 'w-[18rem] lg:w-md' }: AnimatedSpringProps) => {
+const AnimatedSpring = ({ className = 'w-[18rem] md:w-92 lg:w-md' }: AnimatedSpringProps) => {
     const containerRef = useRef<HTMLDivElement | null>(null);
 
     useEffect(() => {

@@ -6,7 +6,7 @@ const DropItem = ({ zoneCharapter, isMatched }: DropItemProps) => {
     return (
         <article
             style={{ backgroundImage: `url(${bgCard})` }}
-            className={`w-full max-w-68.75 mb-10 lg:w-68.75 shrink-0 bg-cover bg-center border-2 border-black rounded-xl shadow-[5px_5px_0px_#000000,0px_8px_24px_rgba(17,17,26,0.1),0px_16px_56px_rgba(17,17,26,0.1),0px_24px_80px_rgba(17,17,26,0.1)] p-3.5 flex flex-col gap-3 transition-all duration-150 ${zoneCharapter.cardClass}`}
+            className={`w-full max-w-80 mb-10 lg:w-60 shrink-0 bg-cover bg-center border-2 border-black rounded-xl shadow-[5px_5px_0px_#000000,0px_8px_24px_rgba(17,17,26,0.1),0px_16px_56px_rgba(17,17,26,0.1),0px_24px_80px_rgba(17,17,26,0.1)] p-3.5 flex flex-col gap-3 transition-all duration-150 xl:w-72 2xl:w-75 ${zoneCharapter.cardClass}`}
         >
             <div className="flex items-center justify-between gap-2 bg-white/90 border-2 border-black rounded-lg px-2.5 py-1.5 shadow-[2px_2px_0px_#000000]">
                 <h3 className="text-xs font-black uppercase tracking-[0.08em] text-black">{zoneCharapter.title}</h3>
@@ -22,7 +22,7 @@ const DropItem = ({ zoneCharapter, isMatched }: DropItemProps) => {
                     <EmotionIcon type={zoneCharapter.iconType} />
                 </div>
 
-                <p className="text-[11px] font-semibold text-neutral-800 leading-snug bg-white/85 border border-black/25 rounded-md px-2.5 py-2 w-full">
+                <p className="text-[11px] font-semibold text-neutral-800 leading-snug bg-white/85 border border-black/25 rounded-md px-2.5 py-2 w-full 2xl:text-sm">
                     {zoneCharapter.hintText}
                 </p>
             </div>

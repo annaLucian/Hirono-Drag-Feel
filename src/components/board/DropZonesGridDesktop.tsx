@@ -6,7 +6,7 @@ const DropZonesGridDesktop = () => {
     const charapterZones: EmotionZoneItem[] = getAllItems.getAllDrops();
 
     return (
-        <div className="md:grid md:grid-cols-2 md:w-[80%] gap-y-12 lg:grid-cols-3 xl:w-[95%] xl:grid-cols-4 2xl:w-[85%] 2xl:grid-cols-5">
+        <div className="md:grid md:grid-cols-2 md:w-[80%] gap-y-12 lg:grid-cols-4 xl:w-[95%] xl:grid-cols-4 2xl:w-[85%] 2xl:grid-cols-5">
             {charapterZones.map((chapter) => {
                 const isMatched = Boolean(chapter.matchedImage);
                 return (
