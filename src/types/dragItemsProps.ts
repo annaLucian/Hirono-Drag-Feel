@@ -1,6 +1,9 @@
+import type { ModalControlProps } from '@/types/modalControlProps';
+import type { DropZonesGridDesktopProps } from '@/types/dropZonesGridDesktopProps';
+
 export interface DragItemsProps {
-    id: string;
-    imgUrl: string;
-    label: string;
-    isFeatured?: boolean;
+    setIsOpen?: ModalControlProps['setIsOpen'];
+    placements?: DropZonesGridDesktopProps['placements'];
+    onOpen?: () => void;
+    featuredFigureId?: string | null;
 }

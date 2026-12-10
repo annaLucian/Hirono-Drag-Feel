@@ -1,8 +1,17 @@
+import { useDroppable } from '@dnd-kit/core';
 import bgCard from '@/assets/avatar/bg-card.jpg';
 import EmotionIcon from './EmotionIcon';
 import type { DropItemProps } from '@/types/dropItemProps';
 
-const DropItem = ({ zoneCharapter, isMatched }: DropItemProps) => {
+const DropItem = ({ zoneCharapter, isMatched, figureImageUrl, matchedLabel }: DropItemProps) => {
+    const { setNodeRef, isOver } = useDroppable({
+        id: `zone-${zoneCharapter.id}`,
+        data: {
+            zoneId: String(zoneCharapter.id),
+            code: zoneCharapter.code,
+        },
+    });
+    const showMatchedImage = Boolean(isMatched && figureImageUrl);
     return (
         <article
             style={{ backgroundImage: `url(${bgCard})` }}
@@ -12,19 +21,38 @@ const DropItem = ({ zoneCharapter, isMatched }: DropItemProps) => {
                 <h3 className="text-xs font-black uppercase tracking-[0.08em] text-black">{zoneCharapter.title}</h3>
                 <span className="text-[11px] font-mono font-bold text-neutral-700">{zoneCharapter.code}</span>
             </div>
+            <div
+                ref={setNodeRef}
+                className={`aspect-3/4 w-full border-2 border-dashed rounded-lg p-3 flex flex-col items-center justify-between text-center gap-2 overflow-hidden transition-all duration-150 ${
+                    isOver
+                        ? 'border-black bg-amber-100/80 scale-[1.02] ring-2 ring-black'
+                        : showMatchedImage
+                          ? 'border-black bg-amber-100/90 p-0!'
+                          : 'border-black/55 bg-white/45 '
+                }`}
+            >
+                {showMatchedImage ? (
+                    <img
+                        src={figureImageUrl}
+                        alt={matchedLabel ?? `Figura de ${zoneCharapter.title}`}
+                        draggable={false}
+                        className="h-full w-full object-cover pointer-events-none select-none"
+                    />
+                ) : (
+                    <>
+                        <p className="text-[11px] font-black uppercase tracking-wide text-black leading-snug">
+                            {zoneCharapter.emotionPhrase}
+                        </p>
 
-            <div className="aspect-3/4 w-full border-2 border-dashed border-black/55 rounded-lg bg-white/45 p-3 flex flex-col items-center justify-between text-center gap-2 overflow-hidden">
-                <p className="text-[11px] font-black uppercase tracking-wide text-black leading-snug">
-                    {zoneCharapter.emotionPhrase}
-                </p>
+                        <div className="my-auto py-0.5 pointer-events-none">
+                            <EmotionIcon type={zoneCharapter.iconType} />
+                        </div>
 
-                <div className="my-auto py-0.5">
-                    <EmotionIcon type={zoneCharapter.iconType} />
-                </div>
-
-                <p className="text-[11px] font-semibold text-neutral-800 leading-snug bg-white/85 border border-black/25 rounded-md px-2.5 py-2 w-full 2xl:text-sm">
-                    {zoneCharapter.hintText}
-                </p>
+                        <p className="text-[11px] font-semibold text-neutral-800 leading-snug bg-white/85 border border-black/25 rounded-md px-2.5 py-2 w-full 2xl:text-sm">
+                            {zoneCharapter.hintText}
+                        </p>
+                    </>
+                )}
             </div>
 
             <div className="w-full py-1.5 px-2.5 bg-neutral-950 text-white border-2 border-black rounded-lg flex items-center justify-between text-[10px] font-mono font-bold uppercase tracking-[0.08em]">
