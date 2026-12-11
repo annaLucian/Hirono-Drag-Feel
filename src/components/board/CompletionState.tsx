@@ -5,10 +5,10 @@ import imgArrow from '@/assets/board/img-hirono2.png';
 
 const CompletionState = ({ onOpen }: CompletionStateProps) => {
     return (
-        <div className=" flex  justify-center  items-center">
-            <img src={imgCompletion} alt="" className="w-60" />
+        <div className="flex flex-col justify-center  items-center md:flex-row">
+            <img src={imgCompletion} alt="" className="w-30 md:w-60" />
             <div className="text-center">
-                <p className="py-6 text-center text-2xl font-black uppercase tracking-wide text-white [text-shadow:-2px_-2px_0_#000,2px_-2px_0_#000,-2px_2px_0_#000,2px_2px_0_#000]">
+                <p className="py-6 text-center text-md font-black uppercase tracking-wide text-white [text-shadow:-2px_-2px_0_#000,2px_-2px_0_#000,-2px_2px_0_#000,2px_2px_0_#000] lg:text-2xl">
                     ¡Todas las figuras están colocadas!
                 </p>
                 <Button
@@ -17,7 +17,7 @@ const CompletionState = ({ onOpen }: CompletionStateProps) => {
                 >
                     Ver opciones
                 </Button>
-                <img src={imgArrow} alt="" className="h-15 rotate-335 mt-15" />
+                <img src={imgArrow} alt="" className="h-10 rotate-342 mt-8 ml-8 md:h-15 md:rotate-335 md:mt-15" />
             </div>
         </div>
     );

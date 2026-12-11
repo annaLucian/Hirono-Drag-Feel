@@ -1,8 +1,10 @@
-import type { DragItemsProps } from '@/types/dragElementsProps';
+import type { Dispatch, SetStateAction } from 'react';
+import type { DragElementsProps } from '@/types/dragElementsProps';
 import type { ModalControlProps } from '@/types/modalControlProps';
 
 export interface DraggableFigureProps {
-    imgDrag: DragItemsProps;
+    imgDrag: DragElementsProps;
     index: number;
-    setIsOpen: ModalControlProps['setIsOpen'];
+    setIsOpen?: ModalControlProps['setIsOpen'];
+    setIsSelectIdMobile?: Dispatch<SetStateAction<string | null>>;
 }

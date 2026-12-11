@@ -4,26 +4,32 @@ import BoardItem from './BoardItem';
 import DropZonesGridDesktop from './DropZonesGridDesktop';
 import DragItems from './DragImgs';
 import emotionZonesData from '@/data/emotionZones.json';
-import type { ModalControlProps } from '@/types/modalControlProps';
+import type { EmotionBoardProps } from '@/types/emotionBoardProps';
 import imgNumberOne from '@/assets/icons/number-one.png';
 import imgNumberTwo from '@/assets/icons/number-two.png';
 import imgNumberThree from '@/assets/icons/number-three.png';
 import MobileAlbumPreview from '@/components/board/MobileAlbumPreview';
 import CompletionModal from '@/components/board/CompletionModal';
 
-const FIGURE_IDS_ORDER: string[] = emotionZonesData.zones.map((zone) => String(zone.id));
-
 const INITIAL_PLACEMENTS: Record<string, string | null> = Object.fromEntries(
     emotionZonesData.zones.map((zone) => [String(zone.id), null])
 );
 
-const Board = ({ setIsOpen }: ModalControlProps) => {
-    const [placements, setPlacements] = useState<Record<string, string | null>>(INITIAL_PLACEMENTS);
-    const [featuredFigureId, setFeaturedFigureId] = useState<string | null>(FIGURE_IDS_ORDER[0] ?? null);
+const Board = ({
+    setIsOpen,
+    figureIdsOrder,
+    featuredFigureId,
+    setFeaturedFigureId,
+    setIsSelectIdMobile,
+    placements,
+    setPlacements,
+    onApplyMatch,
+}: EmotionBoardProps) => {
     const [isCompletionModalDismissed, setIsCompletionModalDismissed] = useState(false);
 
+    const currentPlacements = placements ?? INITIAL_PLACEMENTS;
     const totalZones = emotionZonesData.zones.length;
-    const placedCount = Object.values(placements).filter((id): id is string => Boolean(id)).length;
+    const placedCount = Object.values(currentPlacements).filter((id): id is string => Boolean(id)).length;
     const isAllCompleted = totalZones > 0 && placedCount === totalZones;
     const isCompletionModalOpen = isAllCompleted && !isCompletionModalDismissed;
 
@@ -43,31 +49,19 @@ const Board = ({ setIsOpen }: ModalControlProps) => {
         const targetZoneId = over.data.current?.zoneId as string | undefined;
 
         if (!draggedFigureId || !targetZoneId) return;
-        if (draggedFigureId !== targetZoneId) return;
-        if (placements[targetZoneId]) return;
 
-        const nextPlacements = {
-            ...placements,
-            [targetZoneId]: draggedFigureId,
-        };
+        const matched = onApplyMatch ? onApplyMatch(draggedFigureId, targetZoneId) : false;
 
-        setPlacements(nextPlacements);
-
-        // Siguiente figura aún no colocada
-        const placedSet = new Set(Object.values(nextPlacements).filter((id): id is string => Boolean(id)));
-        const nextFeaturedId = FIGURE_IDS_ORDER.find((id) => !placedSet.has(id)) ?? null;
-        setFeaturedFigureId(nextFeaturedId);
-
-        const nextPlacedCount = placedSet.size;
-        if (totalZones > 0 && nextPlacedCount === totalZones) {
+        if (matched && totalZones > 0 && placedCount + 1 === totalZones) {
             setIsCompletionModalDismissed(false);
         }
     };
 
     const handleReset = () => {
-        setPlacements(INITIAL_PLACEMENTS);
-        setFeaturedFigureId(FIGURE_IDS_ORDER[0] ?? null);
+        setPlacements?.(INITIAL_PLACEMENTS);
+        setFeaturedFigureId?.(figureIdsOrder?.[0] ?? null);
         setIsCompletionModalDismissed(false);
+        setIsSelectIdMobile?.(null);
     };
 
     return (
@@ -77,9 +71,10 @@ const Board = ({ setIsOpen }: ModalControlProps) => {
                     children={
                         <DragItems
                             setIsOpen={setIsOpen}
-                            placements={placements}
+                            placements={currentPlacements}
                             featuredFigureId={featuredFigureId}
                             onOpen={() => setIsCompletionModalDismissed(false)}
+                            setIsSelectIdMobile={setIsSelectIdMobile}
                         />
                     }
                     imgElement={imgNumberOne}
@@ -88,7 +83,7 @@ const Board = ({ setIsOpen }: ModalControlProps) => {
                 />
                 <div className="hidden lg:block">
                     <BoardItem
-                        children={<DropZonesGridDesktop placements={placements} />}
+                        children={<DropZonesGridDesktop placements={currentPlacements} />}
                         imgElement={imgNumberTwo}
                         title="Arrastra aquí cada figura en cada emocion!!."
                         isDrag={false}
@@ -98,7 +93,7 @@ const Board = ({ setIsOpen }: ModalControlProps) => {
 
             <div className="lg:hidden">
                 <BoardItem
-                    children={<MobileAlbumPreview />}
+                    children={<MobileAlbumPreview placements={currentPlacements} />}
                     imgElement={imgNumberThree}
                     title="Tu colección va creciendo: emociones desbloqueadas."
                 />

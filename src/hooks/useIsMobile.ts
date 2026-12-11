@@ -1,23 +1,18 @@
 import { useEffect, useState } from 'react';
 
-export const useIsMobile = (breakpointPx = 768) => {
-    const [isMobile, setIsMobile] = useState(() => {
-        if (typeof window === 'undefined') return false;
-        return window.innerWidth < breakpointPx;
-    });
+export function useIsMobile(breakpoint = 1024) {
+    const [isMobile, setIsMobile] = useState(() =>
+        typeof window !== 'undefined' ? window.innerWidth < breakpoint : false
+    );
 
     useEffect(() => {
-        const mediaQuery = window.matchMedia(`(max-width:${breakpointPx - 1}px)`);
+        const mediaQuery = window.matchMedia(`(max-width: ${breakpoint - 1}px)`);
+        const handleChange = (e: MediaQueryListEvent) => setIsMobile(e.matches);
 
-        const handleChange = () => {
-            setIsMobile(mediaQuery.matches);
-        };
-
-        handleChange();
+        setIsMobile(mediaQuery.matches);
         mediaQuery.addEventListener('change', handleChange);
-
-        return mediaQuery.removeEventListener('change', handleChange);
-    }, [breakpointPx]);
+        return () => mediaQuery.removeEventListener('change', handleChange);
+    }, [breakpoint]);
 
     return isMobile;
-};
+}

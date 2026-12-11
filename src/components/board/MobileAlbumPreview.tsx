@@ -1,15 +1,25 @@
 import SlotResult from '@/components/board/SlotResult';
 import getAllData from '@/data/emotionZones.json';
+import type { PlacementsMap } from '@/types/emotionBoardProps';
 import type { SlotResultsProps } from '@/types/slotResultProps';
 
-const MobileAlbumPreview = () => {
-    const allSlots: SlotResultsProps[] = getAllData.zones.map((zone) => ({
-        id: zone.id,
-        code: zone.code,
-        emotion: zone.title,
-        isFilled: zone.isFilled,
-        imageUrl: zone.imageUrl,
-    }));
+interface MobileAlbumPreviewProps {
+    placements?: PlacementsMap;
+}
+
+const MobileAlbumPreview = ({ placements }: MobileAlbumPreviewProps) => {
+    const allSlots: SlotResultsProps[] = getAllData.zones.map((zone) => {
+        const placedFigureId = placements?.[String(zone.id)];
+        const isFilled = Boolean(placedFigureId) || Boolean(zone.isFilled);
+
+        return {
+            id: zone.id,
+            code: zone.code,
+            emotion: zone.title,
+            isFilled,
+            imageUrl: zone.imageUrl,
+        };
+    });
 
     const filledCount = allSlots.filter((slot) => slot.isFilled).length;
 
@@ -42,6 +52,7 @@ const MobileAlbumPreview = () => {
                         emotion={slot.emotion}
                         isFilled={slot.isFilled}
                         imageUrl={slot.imageUrl}
+                        placements={placements}
                     />
                 ))}
             </div>

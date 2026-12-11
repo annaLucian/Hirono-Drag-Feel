@@ -4,7 +4,7 @@ import type { DragElementsProps } from '@/types/dragElementsProps';
 import type { DragItemsProps } from '@/types/dragItemsProps';
 import DraggableFigure from './DraggableFigure';
 
-const DragItems = ({ setIsOpen, placements = {}, onOpen, featuredFigureId }: DragItemsProps) => {
+const DragItems = ({ setIsOpen, placements = {}, onOpen, featuredFigureId, setIsSelectIdMobile }: DragItemsProps) => {
     const placedFigureIds = new Set(Object.values(placements).filter((id) => Boolean(id)));
 
     const dragElements: DragElementsProps[] = emotionZonesData.zones
@@ -23,7 +23,13 @@ const DragItems = ({ setIsOpen, placements = {}, onOpen, featuredFigureId }: Dra
     return (
         <div className="flex flex-wrap items-center justify-center gap-2 py-6">
             {dragElements.map((imgDrag, index) => (
-                <DraggableFigure key={imgDrag.id} imgDrag={imgDrag} index={index} setIsOpen={setIsOpen} />
+                <DraggableFigure
+                    key={imgDrag.id}
+                    imgDrag={imgDrag}
+                    index={index}
+                    setIsOpen={setIsOpen}
+                    setIsSelectIdMobile={setIsSelectIdMobile}
+                />
             ))}
         </div>
     );

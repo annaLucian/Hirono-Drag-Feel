@@ -1,12 +1,30 @@
 import Board from '../board/Board';
 import Hero from '../board/Hero';
-import type { ModalControlProps } from '@/types/modalControlProps';
+import type { EmotionBoardProps } from '@/types/emotionBoardProps';
 
-const EmotionBoard = ({ setIsOpen }: ModalControlProps) => {
+const EmotionBoard = ({
+    setIsOpen,
+    figureIdsOrder,
+    featuredFigureId,
+    setFeaturedFigureId,
+    setIsSelectIdMobile,
+    placements,
+    setPlacements,
+    onApplyMatch,
+}: EmotionBoardProps) => {
     return (
         <>
             <Hero />
-            <Board setIsOpen={setIsOpen} />
+            <Board
+                setIsOpen={setIsOpen}
+                figureIdsOrder={figureIdsOrder}
+                featuredFigureId={featuredFigureId}
+                setFeaturedFigureId={setFeaturedFigureId}
+                setIsSelectIdMobile={setIsSelectIdMobile}
+                placements={placements}
+                setPlacements={setPlacements}
+                onApplyMatch={onApplyMatch}
+            />
         </>
     );
 };

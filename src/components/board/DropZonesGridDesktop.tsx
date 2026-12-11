@@ -10,7 +10,7 @@ const DropZonesGridDesktop = ({ placements }: DropZonesGridDesktopProps) => {
         <div className="md:grid md:grid-cols-2 md:w-[80%] gap-y-12 lg:grid-cols-4 lg:z-1 xl:w-[95%] xl:grid-cols-4 2xl:w-[85%] 2xl:grid-cols-5">
             {charapterZones.map((chapter) => {
                 const zoneKey = String(chapter.id);
-                const placedFigureId = placements[zoneKey];
+                const placedFigureId = placements?.[zoneKey];
                 const isMatched = Boolean(placedFigureId) || Boolean(chapter.matchedImage);
 
                 return (

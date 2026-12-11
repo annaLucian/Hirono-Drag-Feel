@@ -1,19 +1,23 @@
 import { useDraggable } from '@dnd-kit/core';
 import { CSS } from '@dnd-kit/utilities';
 import { dragPileStyles } from '@/utils/dragStyle';
+import { useIsMobile } from '@/hooks/useIsMobile';
 import type { DraggableFigureProps } from '@/types/draggableFigureProps';
 
-const DraggableFigure = ({ imgDrag, index, setIsOpen }: DraggableFigureProps) => {
+const DraggableFigure = ({ imgDrag, index, setIsOpen, setIsSelectIdMobile }: DraggableFigureProps) => {
+    const isMobile = useIsMobile();
+
     const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({
         id: `figure-${imgDrag.id}`,
         data: {
             figureId: imgDrag.id,
+            disabled: isMobile,
             label: imgDrag.label,
             imgUrl: imgDrag.imgUrl,
         },
     });
 
-    const style = transform ? { transform: CSS.Translate.toString(transform) } : undefined;
+    const style = !isMobile && transform ? { transform: CSS.Translate.toString(transform) } : undefined;
 
     const featuredAndPileClasses = !isDragging
         ? `${imgDrag.isFeatured ? 'featured-card z-30 ring-2 ring-amber-300' : 'hover:scale-105'} ${dragPileStyles[index % dragPileStyles.length]}`
@@ -24,10 +28,17 @@ const DraggableFigure = ({ imgDrag, index, setIsOpen }: DraggableFigureProps) =>
             ref={setNodeRef}
             style={style}
             type="button"
-            onClick={() => setIsOpen?.(true)}
-            {...listeners}
-            {...attributes}
-            className={`group relative cursor-grab active:cursor-grabbing rounded-xl ${
+            onClick={() => {
+                if (isMobile) {
+                    setIsOpen?.(true);
+                    setIsSelectIdMobile?.(imgDrag.id);
+                }
+            }}
+            {...(!isMobile ? listeners : {})}
+            {...(!isMobile ? attributes : {})}
+            className={`group relative ${
+                isMobile ? 'cursor-pointer' : 'cursor-grab active:cursor-grabbing'
+            } rounded-xl ${
                 isDragging ? 'transition-none' : 'transition-transform duration-150 hover:z-50'
             } shadow-[5px_5px_0px_#000000,rgba(50,50,93,0.25)_0px_13px_27px_-5px,rgba(0,0,0,0.3)_0px_8px_16px_-8px] ${featuredAndPileClasses}`}
         >
