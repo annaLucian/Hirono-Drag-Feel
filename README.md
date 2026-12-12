@@ -74,6 +74,8 @@ src/
     ├── MobileAlbumPreview.test.tsx
     └── MobileMatchModal.test.tsx
 
+```
+
 ### 🛠️ ¿Cómo ponerlo en marcha en tu ordenador?
 
 1. Clona este repositorio:
@@ -91,7 +93,7 @@ git clone [https://github.com/annaLucian/Hirono-Drag-Feel.git](https://github.co
 cd Hirono-Drag-Feel
 npm install
 
-````
+```
 
 3.  Arranca el proyecto:
     3.1. Compila TypeScript en modo observación:
@@ -123,4 +125,7 @@ Para asegurarnos de que la interfaz y las interacciones respondan bien en distin
     ```
 
 Un proyecto hecho para aprender y practicar desarrollo web con React, TypeScript, diseño responsive y pruebas automatizadas. ¡A disfrutar del código! 🚀
-````
+
+```
+
+```
