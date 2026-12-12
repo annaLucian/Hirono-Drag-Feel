@@ -125,7 +125,3 @@ Para asegurarnos de que la interfaz y las interacciones respondan bien en distin
     ```
 
 Un proyecto hecho para aprender y practicar desarrollo web con React, TypeScript, diseño responsive y pruebas automatizadas. ¡A disfrutar del código! 🚀
-
-```
-
-```
